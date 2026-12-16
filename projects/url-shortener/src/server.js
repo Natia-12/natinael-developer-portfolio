@@ -1,7 +1,7 @@
 import express from 'express'
 import dotenv from 'dotenv'
 import { randomBytes } from 'node:crypto'
-
+import cors from "cors";
 import connectDB from './config/db.js'
 import Url from './models/url.js'
 
@@ -15,7 +15,15 @@ const PORT = process.env.PORT || 5000
 // ========================================
 
 app.use(express.json())
-
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "https://silly-gingersnap-26b8fe.netlify.app",
+    ],
+  })
+);
 // ========================================
 // HELPER FUNCTIONS
 // ========================================
