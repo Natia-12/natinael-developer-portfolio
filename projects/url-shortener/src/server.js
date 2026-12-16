@@ -14,16 +14,11 @@ const PORT = process.env.PORT || 5000
 // MIDDLEWARE
 // ========================================
 
-app.use(express.json())
-app.use(
-  cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "https://silly-gingersnap-26b8fe.netlify.app",
-    ],
-  })
-);
+// Enable CORS for frontend applications
+app.use(cors());
+
+// Parse incoming JSON requests
+app.use(express.json());
 // ========================================
 // HELPER FUNCTIONS
 // ========================================
