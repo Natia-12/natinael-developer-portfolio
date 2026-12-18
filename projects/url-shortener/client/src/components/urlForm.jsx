@@ -1,76 +1,78 @@
-import { useState } from 'react'
+import { useState } from "react";
+
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 function UrlForm({ onUrlCreated }) {
-  const [originalUrl, setOriginalUrl] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [createdUrl, setCreatedUrl] = useState('')
-  const [copied, setCopied] = useState(false)
+  const [originalUrl, setOriginalUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [createdUrl, setCreatedUrl] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const handleSubmit = async (event) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    setError('')
-    setCreatedUrl('')
-    setCopied(false)
+    setError("");
+    setCreatedUrl("");
+    setCopied(false);
 
     if (!originalUrl.trim()) {
-      setError('Please enter a URL.')
-      return
+      setError("Please enter a URL.");
+      return;
     }
 
     try {
-      setLoading(true)
+      setLoading(true);
 
-      const response = await fetch('/api/shorten', {
-        method: 'POST',
+      const response = await fetch(`${API_URL}/api/shorten`, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           originalUrl: originalUrl.trim(),
         }),
-      })
+      });
 
-      const responseText = await response.text()
+      const responseText = await response.text();
 
-      let result
+      let result;
 
       try {
-        result = responseText ? JSON.parse(responseText) : {}
+        result = responseText ? JSON.parse(responseText) : {};
       } catch {
-        throw new Error('The server returned an invalid response.')
+        throw new Error("The server returned an invalid response.");
       }
 
       if (!response.ok) {
         throw new Error(
           result.message || `Request failed (${response.status}).`
-        )
+        );
       }
 
       if (!result.data?.shortUrl) {
-        throw new Error('The server did not return a shortened URL.')
+        throw new Error("The server did not return a shortened URL.");
       }
 
-      setCreatedUrl(result.data.shortUrl)
-      setOriginalUrl('')
+      setCreatedUrl(result.data.shortUrl);
+      setOriginalUrl("");
 
-      await onUrlCreated()
+      await onUrlCreated();
     } catch (err) {
-      setError(err.message)
+      setError(err.message || "Something went wrong.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const copyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(createdUrl)
-      setCopied(true)
+      await navigator.clipboard.writeText(createdUrl);
+      setCopied(true);
     } catch {
-      setError('Unable to copy the link. Please copy it manually.')
+      setError("Unable to copy the link. Please copy it manually.");
     }
-  }
+  };
 
   return (
     <section className="form-section">
@@ -96,7 +98,7 @@ function UrlForm({ onUrlCreated }) {
         </div>
 
         <button type="submit" disabled={loading}>
-          {loading ? 'Creating...' : 'Shorten URL'}
+          {loading ? "Creating..." : "Shorten URL"}
         </button>
       </form>
 
@@ -116,12 +118,12 @@ function UrlForm({ onUrlCreated }) {
           </div>
 
           <button type="button" onClick={copyUrl}>
-            {copied ? 'Copied!' : 'Copy link'}
+            {copied ? "Copied!" : "Copy link"}
           </button>
         </div>
       )}
     </section>
-  )
+  );
 }
 
-export default UrlForm
+export default UrlForm;

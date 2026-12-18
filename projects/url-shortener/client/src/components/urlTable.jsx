@@ -1,34 +1,36 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-const SHORT_URL_BASE = 'http://localhost:5000'
+const SHORT_URL_BASE = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/$/, "");
 
 function UrlTable({ urls, loading }) {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [copiedId, setCopiedId] = useState(null)
+  const [searchTerm, setSearchTerm] = useState("");
+  const [copiedId, setCopiedId] = useState(null);
 
   const filteredUrls = urls.filter((url) => {
-    const search = searchTerm.toLowerCase()
+    const search = searchTerm.toLowerCase();
 
     return (
       url.originalUrl.toLowerCase().includes(search) ||
       url.shortCode.toLowerCase().includes(search)
-    )
-  })
+    );
+  });
 
   const copyUrl = async (url) => {
-    const shortUrl = `${SHORT_URL_BASE}/${url.shortCode}`
+    const shortUrl = `${SHORT_URL_BASE}/${url.shortCode}`;
 
     try {
-      await navigator.clipboard.writeText(shortUrl)
-      setCopiedId(url._id)
+      await navigator.clipboard.writeText(shortUrl);
+      setCopiedId(url._id);
 
       setTimeout(() => {
-        setCopiedId(null)
-      }, 2000)
+        setCopiedId(null);
+      }, 2000);
     } catch {
-      alert('Unable to copy URL. Please copy it manually.')
+      alert("Unable to copy URL. Please copy it manually.");
     }
-  }
+  };
 
   return (
     <section className="table-section" id="urls">
@@ -38,9 +40,7 @@ function UrlTable({ urls, loading }) {
           <p>Manage and monitor your shortened URLs.</p>
         </div>
 
-        <span className="url-count">
-          {urls.length} links
-        </span>
+        <span className="url-count">{urls.length} links</span>
       </div>
 
       <div className="table-search">
@@ -57,8 +57,8 @@ function UrlTable({ urls, loading }) {
       ) : filteredUrls.length === 0 ? (
         <p className="table-message">
           {searchTerm
-            ? 'No matching URLs found.'
-            : 'No shortened URLs yet. Create your first link above.'}
+            ? "No matching URLs found."
+            : "No shortened URLs yet. Create your first link above."}
         </p>
       ) : (
         <div className="table-wrapper">
@@ -75,7 +75,7 @@ function UrlTable({ urls, loading }) {
 
             <tbody>
               {filteredUrls.map((url) => {
-                const shortUrl = `${SHORT_URL_BASE}/${url.shortCode}`
+                const shortUrl = `${SHORT_URL_BASE}/${url.shortCode}`;
 
                 return (
                   <tr key={url._id}>
@@ -116,18 +116,18 @@ function UrlTable({ urls, loading }) {
                         className="copy-button"
                         onClick={() => copyUrl(url)}
                       >
-                        {copiedId === url._id ? 'Copied!' : 'Copy'}
+                        {copiedId === url._id ? "Copied!" : "Copy"}
                       </button>
                     </td>
                   </tr>
-                )
+                );
               })}
             </tbody>
           </table>
         </div>
       )}
     </section>
-  )
+  );
 }
 
-export default UrlTable
+export default UrlTable;

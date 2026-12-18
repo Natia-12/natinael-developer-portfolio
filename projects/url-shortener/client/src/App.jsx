@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import Header from "./components/Header";
@@ -5,7 +6,11 @@ import StatsCard from "./components/StatsCard";
 import UrlForm from "./components/urlForm";
 import UrlTable from "./components/urlTable";
 import ClickPerformanceChart from "./components/ClickPerformanceChart";
+
 import "./App.css";
+
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+console.log("Production API URL:", API_URL);
 
 function App() {
   const [summary, setSummary] = useState({
@@ -21,8 +26,7 @@ function App() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
-  // Fetch dashboard information when the user refreshes
-  // or creates a new shortened URL.
+  // Fetch all dashboard data.
   const fetchDashboardData = async () => {
     if (refreshing) return;
 
@@ -32,9 +36,9 @@ function App() {
 
       const [summaryResponse, urlsResponse, popularResponse] =
         await Promise.all([
-          fetch("/api/analytics/summary"),
-          fetch("/api/urls"),
-          fetch("/api/analytics/popular"),
+          fetch(`${API_URL}/api/analytics/summary`),
+          fetch(`${API_URL}/api/urls`),
+          fetch(`${API_URL}/api/analytics/popular`),
         ]);
 
       if (
@@ -67,7 +71,7 @@ function App() {
     }
   };
 
-  // Initial dashboard loading.
+  // Load dashboard when the application starts.
   useEffect(() => {
     let ignore = false;
 
@@ -75,9 +79,9 @@ function App() {
       try {
         const [summaryResponse, urlsResponse, popularResponse] =
           await Promise.all([
-            fetch("/api/analytics/summary"),
-            fetch("/api/urls"),
-            fetch("/api/analytics/popular"),
+            fetch(`${API_URL}/api/analytics/summary`),
+            fetch(`${API_URL}/api/urls`),
+            fetch(`${API_URL}/api/analytics/popular`),
           ]);
 
         if (
@@ -124,7 +128,6 @@ function App() {
     };
   }, []);
 
-  // Calculate the maximum click count for performance bars.
   const maximumClicks = Math.max(
     ...popularUrls.map((url) => url.clicks || 0),
     1
@@ -136,6 +139,7 @@ function App() {
 
       <main className="dashboard" id="dashboard">
 
+        {/* Welcome section */}
         <section className="welcome-section">
           <div>
             <span className="welcome-label">
@@ -159,14 +163,15 @@ function App() {
           </button>
         </section>
 
+        {/* Error message */}
         {error && (
           <p className="error-message" role="alert">
             {error}
           </p>
         )}
 
+        {/* Statistics */}
         <section className="stats-grid" id="analytics">
-
           <StatsCard
             title="Total URLs"
             value={summary.totalUrls}
@@ -187,19 +192,22 @@ function App() {
             description="Clicks per URL"
             icon="📊"
           />
-
         </section>
+
+        {/* Click performance chart */}
         <ClickPerformanceChart urls={urls} />
 
+        {/* URL creation form */}
         <UrlForm onUrlCreated={fetchDashboardData} />
 
+        {/* All shortened URLs */}
         <UrlTable
           urls={urls}
           loading={loading}
         />
 
+        {/* Popular links */}
         <section className="popular-section">
-
           <div className="section-heading">
             <div>
               <h2>Popular Links</h2>
@@ -217,10 +225,8 @@ function App() {
             </p>
           ) : (
             <div className="popular-list">
-
               {popularUrls.map((url) => (
                 <div className="popular-item" key={url._id}>
-
                   <div className="popular-details">
                     <strong>{url.shortCode}</strong>
 
@@ -241,15 +247,13 @@ function App() {
                   <span>
                     {url.clicks || 0} clicks
                   </span>
-
                 </div>
               ))}
-
             </div>
           )}
-
         </section>
 
+        {/* Footer */}
         <footer className="footer">
           <p>
             Shortly — Built with React, Express and MongoDB.
