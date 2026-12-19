@@ -1,7 +1,7 @@
 import ContactForm from "./components/ContactForm";
 import Navbar from "./components/Navbar";
 import SkillCard from "./components/SkillCard";
-import ProjectCard from "./components/projectCard";
+import ProjectCard from "./components/ProjectCard";
 import "./App.css";
 
 const skills = [
