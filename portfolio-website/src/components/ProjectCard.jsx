@@ -1,9 +1,25 @@
-function ProjectCard({ title, description, technologies, status, github }) {
+function ProjectCard({
+  title,
+  description,
+  technologies,
+  status,
+  github,
+  liveDemo,
+  image,
+  featured,
+}) {
   return (
-    <article className="project-card">
+    <article className={`project-card ${featured ? "featured-project" : ""}`}>
+
+      {image && (
+        <div className="project-image">
+          <img src={image} alt={`${title} dashboard screenshot`} />
+        </div>
+      )}
 
       <div className="project-header">
         <span className="project-status">{status}</span>
+        {featured && <span className="featured-label">FEATURED PROJECT</span>}
       </div>
 
       <h3>{title}</h3>
@@ -16,19 +32,32 @@ function ProjectCard({ title, description, technologies, status, github }) {
         ))}
       </div>
 
-      {github && (
-        <a
-          href={github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-link"
-        >
-          View on GitHub ↗
-        </a>
-      )}
+      <div className="project-actions">
+        {liveDemo && (
+          <a
+            href={liveDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link demo-button"
+          >
+            Live Demo ↗
+          </a>
+        )}
+
+        {github && (
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link github-button"
+          >
+            GitHub ↗
+          </a>
+        )}
+      </div>
 
     </article>
-  )
+  );
 }
 
-export default ProjectCard
+export default ProjectCard;

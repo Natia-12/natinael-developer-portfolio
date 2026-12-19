@@ -1,28 +1,13 @@
+import ContactForm from "./components/ContactForm";
 import Navbar from "./components/Navbar";
 import SkillCard from "./components/SkillCard";
 import ProjectCard from "./components/projectCard";
 import "./App.css";
-import "./App.css";
 
 const skills = [
-  {
-    id: 1,
-    name: "HTML5",
-    category: "Web Development",
-    level: "Foundation",
-  },
-  {
-    id: 2,
-    name: "CSS3",
-    category: "Web Development",
-    level: "Foundation",
-  },
-  {
-    id: 3,
-    name: "JavaScript",
-    category: "Programming",
-    level: "Refreshing",
-  },
+  { id: 1, name: "HTML5", category: "Web Development", level: "Foundation" },
+  { id: 2, name: "CSS3", category: "Web Development", level: "Foundation" },
+  { id: 3, name: "JavaScript", category: "Programming", level: "Refreshing" },
   {
     id: 4,
     name: "React.js",
@@ -41,12 +26,7 @@ const skills = [
     category: "Backend Development",
     level: "Refreshing",
   },
-  {
-    id: 7,
-    name: "MongoDB",
-    category: "Database",
-    level: "Refreshing",
-  },
+  { id: 7, name: "MongoDB", category: "Database", level: "Refreshing" },
   {
     id: 8,
     name: "Git & GitHub",
@@ -54,40 +34,64 @@ const skills = [
     level: "Practicing",
   },
 ];
+
 const projects = [
   {
     id: 1,
+    title: "Shortly — URL Shortener & Analytics",
+    description:
+      "A full-stack URL shortening platform that generates shareable links, manages shortened URLs, tracks clicks, and visualizes link performance through an interactive analytics dashboard.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Recharts",
+    ],
+    status: "Completed",
+    image: "/images/shortly-dashboard.png",
+    liveDemo: "https://shortly-url-shortener-indol.vercel.app/",
+    github:
+      "https://github.com/Natia-12/natinael-developer-portfolio/tree/main/projects/url-shortener",
+  },
+  {
+    id: 2,
     title: "Developer Portfolio",
     description:
-      "A personal portfolio website developed with React and CSS to present my professional background, technical skills, and development journey.",
+      "A personal portfolio website built with React and CSS to present my professional background, technical skills, and development projects.",
     technologies: ["React", "JavaScript", "CSS", "Vite"],
     status: "In Development",
     github: "https://github.com/Natia-12/natinael-developer-portfolio",
   },
 ];
+
 function App() {
   return (
     <>
       <Navbar />
 
       <main>
+        {/* HERO SECTION */}
         <section id="home" className="hero-section">
           <div className="hero-content">
             <div className="hero-badge">
               <span className="status-dot"></span>
-              MANAGEMENT GRADUATE & SOFTWARE DEVELOPER
+              FULL-STACK WEB DEVELOPER | OPEN TO OPPORTUNITIES
             </div>
 
             <h1>
-              Hello, I'm <span>Natinael Assefa.</span>
-              <br />I Build Digital Experiences.
+              Building <span>Digital Solutions</span>
+              <br />
+              That Solve Real Problems.
             </h1>
 
             <p className="hero-description">
-              I combine business understanding and software development to
-              create practical digital solutions. With backgrounds in Management
-              and Computer Science, I approach problems from both technical and
-              business perspectives.
+              I'm a developer with a background in Computer Science and
+              Management, passionate about building practical web applications
+              and solving real-world problems through technology. I work with
+              React, JavaScript, Node.js, Express, and MongoDB to transform
+              ideas into functional digital products.
             </p>
 
             <div className="hero-buttons">
@@ -97,6 +101,14 @@ function App() {
 
               <a href="#contact" className="secondary-button">
                 Let's Connect
+              </a>
+
+              <a
+                href="/cv/Natinael-Assefa-CV.pdf"
+                download="Natinael-Assefa-CV.pdf"
+                className="secondary-button"
+              >
+                Download My CV ↓
               </a>
             </div>
 
@@ -134,8 +146,8 @@ function App() {
                 alt="Natinael Assefa"
                 className="profile-photo"
               />
-              <h2>Natinael Assefa</h2>
 
+              <h2>Natinael Assefa</h2>
               <p>Developer & Problem Solver</p>
 
               <div className="profile-divider"></div>
@@ -169,7 +181,6 @@ function App() {
         {/* SKILLS SECTION */}
         <section id="skills" className="content-section">
           <p className="section-label">WHAT I WORK WITH</p>
-
           <h2>Technical Skills</h2>
 
           <p>
@@ -193,7 +204,6 @@ function App() {
         {/* PROJECTS SECTION */}
         <section id="projects" className="content-section">
           <p className="section-label">MY WORK</p>
-
           <h2>Featured Projects</h2>
 
           <p>
@@ -210,23 +220,25 @@ function App() {
                 technologies={project.technologies}
                 status={project.status}
                 github={project.github}
+                liveDemo={project.liveDemo}
+                image={project.image}
               />
             ))}
           </div>
         </section>
+
         {/* CONTACT SECTION */}
         <section id="contact" className="content-section contact-section">
           <p className="section-label">LET'S CONNECT</p>
-          <h2>Have a Project in Mind?</h2>
+
+          <h2>Let's Work Together</h2>
 
           <p>
-            I'm interested in opportunities to learn, collaborate, and build
-            meaningful digital solutions.
+            Have a project, job opportunity, or collaboration in mind? Send me a
+            message. I'd love to hear from you.
           </p>
 
-          <a href="mailto:nati12rich@gmail.com" className="primary-button">
-            Send Me an Email
-          </a>
+          <ContactForm />
         </section>
       </main>
 
