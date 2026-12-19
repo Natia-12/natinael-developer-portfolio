@@ -13,13 +13,21 @@ function ProjectCard({
 
       {image && (
         <div className="project-image">
-          <img src={image} alt={`${title} dashboard screenshot`} />
+          <img
+            src={image}
+            alt={`${title} project preview`}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )}
 
       <div className="project-header">
         <span className="project-status">{status}</span>
-        {featured && <span className="featured-label">FEATURED PROJECT</span>}
+
+        {featured && (
+          <span className="featured-label">FEATURED PROJECT</span>
+        )}
       </div>
 
       <h3>{title}</h3>
@@ -51,7 +59,7 @@ function ProjectCard({
             rel="noopener noreferrer"
             className="project-link github-button"
           >
-            GitHub ↗
+            Source Code ↗
           </a>
         )}
       </div>

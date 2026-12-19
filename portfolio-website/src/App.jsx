@@ -39,6 +39,7 @@ const projects = [
   {
     id: 1,
     title: "Shortly — URL Shortener & Analytics",
+    featured: true,
     description:
       "A full-stack URL shortening platform that generates shareable links, manages shortened URLs, tracks clicks, and visualizes link performance through an interactive analytics dashboard.",
     technologies: [
@@ -56,14 +57,16 @@ const projects = [
       "https://github.com/Natia-12/natinael-developer-portfolio/tree/main/projects/url-shortener",
   },
   {
-    id: 2,
-    title: "Developer Portfolio",
-    description:
-      "A personal portfolio website built with React and CSS to present my professional background, technical skills, and development projects.",
-    technologies: ["React", "JavaScript", "CSS", "Vite"],
-    status: "In Development",
-    github: "https://github.com/Natia-12/natinael-developer-portfolio",
-  },
+  id: 2,
+  title: "Developer Portfolio",
+  description:
+    "A personal portfolio website built with React and CSS to present my professional background, technical skills, and development projects.",
+  technologies: ["React", "JavaScript", "CSS", "Vite"],
+  status: "Live",
+  image: "/images/portfolio-preview.png",
+  liveDemo: "https://natinael-developer-portfolio.vercel.app/",
+  github: "https://github.com/Natia-12/natinael-developer-portfolio",
+},
 ];
 
 function App() {
@@ -222,6 +225,7 @@ function App() {
                 github={project.github}
                 liveDemo={project.liveDemo}
                 image={project.image}
+                featured={project.featured}
               />
             ))}
           </div>
