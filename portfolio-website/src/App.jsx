@@ -105,10 +105,10 @@ function App() {
 
               <a
                 href="/cv/Natinael-Assefa-CV.pdf"
-                download="Natinael-Assefa-CV.pdf"
-                className="secondary-button"
+                download
+                className="primary-button"
               >
-                Download My CV ↓
+                Download CV
               </a>
             </div>
 
@@ -142,9 +142,9 @@ function App() {
           <div className="hero-visual">
             <div className="profile-card">
               <img
-                src="/src/assets/profile.jpg"
+               src="/images/profile.png"
                 alt="Natinael Assefa"
-                className="profile-photo"
+                className="profile-image"
               />
 
               <h2>Natinael Assefa</h2>
