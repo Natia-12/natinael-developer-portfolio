@@ -84,6 +84,7 @@ const projects = [
   ],
   status: "Live",
   featured: true,
+  image: "/images/stockwise-dashboard.png",
   liveDemo:
     "https://stockwise-inventory-management-seven.vercel.app/",
   github:
