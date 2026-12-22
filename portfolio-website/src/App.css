@@ -730,3 +730,56 @@ footer {
     padding: 22px;
   }
 }
+/* FEATURED PROJECT */
+
+.featured-project {
+  border: 2px solid #2563EB;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.10);
+  position: relative;
+}
+
+.featured-project:hover {
+  border-color: #1D4ED8;
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.16);
+}
+
+.featured-label {
+  display: inline-block;
+  background: #DBEAFE;
+  color: #1D4ED8 !important;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+}
+
+.project-actions a {
+  display: inline-block;
+  padding: 11px 16px;
+  border-radius: 7px;
+  transition: 0.3s ease;
+}
+
+.demo-button {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.demo-button:hover {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.github-button {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.github-button:hover {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  transform: translateY(-2px);
+}

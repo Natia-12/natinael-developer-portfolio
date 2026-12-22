@@ -67,6 +67,28 @@ const projects = [
   liveDemo: "https://natinael-developer-portfolio.vercel.app/",
   github: "https://github.com/Natia-12/natinael-developer-portfolio",
 },
+{
+  id: 3,
+  title: "StockWise – Inventory & Sales Management",
+  description:
+    "A full-stack MERN inventory management system built to help businesses manage products, monitor stock levels, process sales, generate invoices, track inventory movements, and analyze business performance. Features secure JWT authentication, automated stock deduction, and real-time business notifications.",
+  technologies: [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Mongoose",
+    "JWT",
+    "REST API",
+    "Recharts",
+  ],
+  status: "Live",
+  featured: true,
+  liveDemo:
+    "https://stockwise-inventory-management-seven.vercel.app/",
+  github:
+    "https://github.com/Natia-12/stockwise-inventory-management",
+},
 ];
 
 function App() {

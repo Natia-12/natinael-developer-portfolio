@@ -12,3 +12,5 @@ Desktop.ini
 .vscode/
 .idea/
 coverage/
+# Private administrative utilities
+server/resetAdminPassword.js
